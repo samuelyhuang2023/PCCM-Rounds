@@ -5,9 +5,11 @@ title: "Flashcards"
 <article><small>Active recall</small><h1>Review cards</h1>
 <select id="topic" aria-label="Topic"><option value="">All topics</option><option value="plax-effusions">PLAX effusions</option><option value="ivc-pressure">IVC and RAP</option></select>
 <select id="mode" aria-label="Card type"><option value="">All formats</option><option>Cloze</option><option>Q&amp;A</option></select>
-<p id="status"></p><progress id="bar"></progress><div aria-live="polite"><h2 id="front"></h2><p id="answer" hidden></p></div>
+<p id="status"></p><progress id="bar"></progress><div aria-live="polite"><h2 id="front"></h2><p id="answer" hidden></p><div id="recap" hidden></div></div>
 <button id="show">Reveal answer</button><button id="again" hidden>Again</button><button id="good" hidden>Got it</button><button id="reset" hidden>Review again</button>
 <p><a id="reading">Read explanation ↗</a></p><small id="saved">Progress saved in this browser</small></article>
+<template id="ivc-pressure">{% include ivc.html %}</template>
+<template id="plax-effusions">{% include plax.html %}</template>
 <script>
 const deck=[["plax-effusions", "Which landmark helps distinguish a left pleural effusion from pericardial fluid on PLAX?", "The descending thoracic aorta, seen behind the left atrium."], ["plax-effusions", "Fluid tracking [\u2026] to the descending aorta on PLAX favors a pericardial effusion.", "anterior"], ["plax-effusions", "A left pleural effusion tracks [\u2026] to the descending aorta on PLAX.", "posterior"], ["plax-effusions", "Two fluid collections lie on opposite sides of the descending aorta. What should you consider?", "Coexisting pleural and pericardial effusions. Confirm with additional views."], ["ivc-pressure", "How do you calculate IVC collapse during a sniff?", "Subtract the minimum sniff diameter from the end-expiratory diameter, divide by the end-expiratory diameter and multiply by 100%."], ["ivc-pressure", "A spontaneously breathing adult has a 1.6 cm IVC with 60% collapse on sniff. Estimated RAP is about [\u2026] mmHg.", "3"], ["ivc-pressure", "A spontaneously breathing adult has a 2.5 cm IVC with 20% collapse on sniff. Estimated RAP is about [\u2026] mmHg.", "15"], ["ivc-pressure", "When IVC size and sniff collapse disagree, what is an intermediate RAP estimate while checking other echo findings?", "About 8 mmHg. Assess other signs of elevated right atrial pressure."],["ivc-pressure","The IVC narrows from 35.39 to 31.52 mm. Its collapsibility index is about […]%.","11"],["ivc-pressure","Why can 20 cm H₂O and 15 mmHg describe nearly the same pressure?","1 mmHg is about 1.36 cm H₂O, so 20 cm H₂O is about 14.7 mmHg."]], $=id=>document.getElementById(id), type=i=>deck[i][1].includes('…')?'Cloze':'Q&A'
 let queue, total,key
@@ -26,17 +28,21 @@ function draw(){
  $('status').textContent=(total-queue.length)+' / '+total+' mastered'+(done?'':' · '+type(i))
  $('front').textContent=done?'Set complete.':deck[i][1]
  $('show').hidden=$('reading').hidden=done;$('reset').hidden=!done
+ $('recap').hidden=true;$('recap').replaceChildren()
  $('answer').hidden=$('again').hidden=$('good').hidden=true
  if(!done)$('reading').href=deck[i][0]+'.html'
 }
 $('show').onclick=()=>{
  let [slug,q,a]=deck[queue[0]]
  if(q.includes('[…]')){let [before,after]=q.split('[…]'),m=document.createElement('mark');m.textContent=a;$('front').replaceChildren(before,m,after)}
- else{$('answer').textContent=a;$('answer').hidden=false}
+ $('answer').textContent='Answer · '+(q.includes('[…]')?q.replace('[…]',a):a)
+ $('answer').hidden=false
+ $('recap').replaceChildren($(slug).content.cloneNode(true))
+ $('recap').hidden=false
  $('show').hidden=true;$('again').hidden=$('good').hidden=false
 }
-$('again').onclick=()=>{queue.push(queue.shift());draw()}
-$('good').onclick=()=>{queue.shift();draw()}
+$('again').onclick=()=>{queue.push(queue.shift());draw();$("front").scrollIntoView({block:"start"})}
+$('good').onclick=()=>{queue.shift();draw();$("front").scrollIntoView({block:"start"})}
 $('reset').onclick=()=>start(true)
 $('topic').onchange=$('mode').onchange=()=>start()
 start()

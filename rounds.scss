@@ -37,3 +37,29 @@ mark{background:#bde9df;padding:2px 6px}
 footer{border-top:1px solid #ddd;padding:22px 0 50px}
 @media(max-width:850px){main nav a>*:not(img):not(b),section,article,footer{width:92%}main nav a b{margin-left:4%}figure{margin:22px -4%}figcaption{margin:10px 4%}.brand{font-size:27px}}
 @media(max-width:680px){header{position:relative;width:100%;padding:28px 7%}header:before{bottom:0;background-position:50% 46%}header p{max-width:none;margin:6px 0 14px;font-size:14px}header nav{display:flex;gap:15px;flex-wrap:wrap}header nav a{font-size:14px}main{margin:0;padding:0 4%}section{padding-top:10px;margin-bottom:28px}article{padding-top:32px}main nav img{margin:20px 0}main nav a{margin-bottom:46px}table{font-size:13px}body{font-size:16px}}
+
+/* Journal typography and midnight palette */
+body,button,input,select,.pill,main nav b,.brand,h1,h2,h3,summary,small,footer,table{font-family:Georgia,"Times New Roman",serif}
+body{background:#0c1c2c;color:#e0e8ed;font-size:18px}
+header{background:#061422}header:before{background-image:linear-gradient(180deg,rgba(7,33,54,.54),rgba(6,24,44,.83) 58%,#061422),url(clinician.jpg)}
+h1,h2,h3,main nav a,header a,.brand{color:#fffaf1}
+h3{font-weight:normal;font-size:1.45rem;line-height:1.25;margin:1.5em 0 .5em}
+input,select{background:#0c1c2c;color:#f6fafc;color-scheme:dark}
+input::placeholder,small,#count,footer,#saved,figcaption,#status{color:#b2c6d7}
+a,main nav a:hover h2,summary{color:#9ce4d4}
+section,footer,th,td,select{border-color:#385064}
+aside,details,#answer,.solution,th{background:#142e44}
+.solution{padding:16px;border-left:3px solid #8ad3c2}
+details .solution{background:#0c2134}
+article strong{color:#c1f2e7}
+article img,.recap img{max-width:100%;height:auto}
+.recap img{display:block;width:100%;margin:1em auto}
+.recap li{margin-bottom:12px}
+.recap{margin:24px 0;border-top:1px solid #385064}
+mark{color:#082033}
+progress{height:7px;accent-color:#8dd9c6}
+button,.pill,main nav b{font-size:16px;margin-bottom:6px}
+#front{scroll-margin-top:24px}
+#answer{margin-bottom:12px}
+:focus-visible{outline:2px solid #a2e8dc;outline-offset:4px}
+@media(max-width:680px){details{padding:12px}body{font-size:17px}header nav a{font-size:16px}}
