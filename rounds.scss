@@ -1,17 +1,39 @@
 ---
 ---
-@import "jekyll-theme-cayman";
-*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#173734;font:17px/1.6 system-ui}main{width:min(930px,91%);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0;border-bottom:1px solid #cbd4ce}a{color:#0a635b;text-underline-offset:4px}header a{font-size:24px;font-weight:750;letter-spacing:-1px;text-decoration:none}small,b{font:700 12px/1.5 system-ui;letter-spacing:1.3px;text-transform:uppercase;color:#40756c}section{margin:30px 0;background:#103f40;color:#fff;border-radius:20px;padding:clamp(20px,5vw,48px)}section small{color:#ade6cc}h1,h2{font:normal clamp(34px,5vw,53px)/1.08 Georgia;margin:12px 0 22px}h2{font-size:29px}input{padding:16px;width:100%;border:0;border-radius:10px;font:inherit}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}nav a,article{background:white;padding:26px;border-radius:16px;border:1px solid #d8dfd6;text-decoration:none;color:inherit}nav a:hover{border-color:teal}nav a p{font-size:16px;color:#506360}article{max-width:760px;margin:28px auto}article h2{margin-top:28px}li{margin-bottom:10px}details{background:#e4f3e8;padding:18px;border-radius:12px;margin:20px 0}summary{cursor:pointer;font-weight:600}footer{margin-top:36px;border-top:1px solid #cbd4ce;color:#526762;font-size:14px}header small{text-align:right}footer a{white-space:nowrap}button,.pill{display:inline-block;font:600 16px system-ui;padding:12px 17px;background:#11504d;color:white;border:0;border-radius:12px;cursor:pointer;text-decoration:none;margin:5px 5px 5px 0}button:hover,.pill:hover{background:#256960}button[hidden]{display:none}mark{background:#b6f1d6;color:#0c4741;padding:1px 10px;border-radius:6px}#front{line-height:1.3}#answer{background:#e6f6ea;padding:16px;border-radius:12px}select{padding:10px;border:1px solid #b1c8c1;border-radius:9px;color:inherit;font:inherit;max-width:100%}progress{width:100%;accent-color:#15756a}
-body{background:#f4f7f8;color:#183449}
-header a:last-child{font:600 15px system-ui;letter-spacing:0}
-header a:first-child{color:#113a54}section{background:linear-gradient(115deg,#103953,#086d69)}
-article{padding:clamp(18px,4vw,44px);max-width:800px}
-article h1,article h2,section h1,nav h2{font-family:Georgia,serif;letter-spacing:-.025em}
-article h1{font-size:clamp(32px,5vw,47px)}article h2{font-size:26px}
-article strong{color:#0e625f}article a{text-decoration:underline}
-article a.pill{text-decoration:none}figure{margin:24px 0}figure img{display:block;width:100%;border-radius:12px}
-figcaption{font-size:14px;color:#506476;margin-top:10px}
-table{width:100%;font-size:clamp(14px,2vw,16px)}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #dce7eb}
-th{background:#e7f4f0}aside{padding:18px;background:#edf6f6;border-left:4px solid #0c7c70;border-radius:4px}
-nav a:hover{text-decoration:none;box-shadow:0 5px 16px #15374912}
-@media(max-width:580px){header small{display:none}footer{flex-wrap:wrap}article{margin-top:12px}article table{font-size:13px}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 "Helvetica Neue",Arial,sans-serif;color:#464f52;background:white}
+header{position:fixed;inset:0 auto 0 0;width:30%;background:#102431;isolation:isolate;color:white;display:flex;align-items:center;padding:4vw}
+header:before{content:"";position:absolute;inset:0 0 18%;z-index:-1;background:linear-gradient(180deg,rgba(0,87,113,.48),rgba(8,48,68,.68) 45%,#102431 100%),url(clinician.jpg) 48% 20%/cover}
+header a{color:white;display:block;text-decoration:none;width:fit-content}
+.brand,h1,h2{font:normal 2.1rem/1.16 Georgia,serif;letter-spacing:-.035em}
+header p{max-width:235px;margin:10px 0 26px;color:#effbff;font-size:16px}
+header nav a{font-size:16px;line-height:1.95}
+header a:hover{color:#b9ebdf}
+main{margin-left:30%;padding:0 4%;max-width:1150px}
+main nav a{display:block;color:inherit;text-decoration:none;margin-bottom:78px}
+main nav img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin:30px 0}
+main nav a>*:not(img):not(b),section,footer,article{display:block;width:76%;margin:0 auto}
+section{display:flex;align-items:center;gap:12px;border-bottom:1px solid #dae2e1;margin:0 auto 36px;padding-top:30px}
+input{font:inherit;min-width:0;flex:1;border:none;padding:10px 0;color:#253c42}
+#count,small,footer,#saved{font-size:14px;color:#667377}
+h1,h2{color:#242729;font-size:clamp(30px,3vw,45px);margin:10px 0 24px}
+main nav a small{margin-top:6px}
+main nav a b{display:block;margin-top:20px}
+main nav a:hover h2,a{color:#146456}
+button,main nav b,.pill{background:#a3dfd2;color:#123e39;display:inline-block;font:500 15px/1.3 Arial,sans-serif;padding:11px 19px;border:0;border-radius:2px;cursor:pointer;text-decoration:none}
+main nav a b{width:fit-content;margin-left:12%;white-space:nowrap}
+button:hover,.pill:hover,main nav a:hover b{background:#78cbb9}
+[hidden]{display:none!important}
+article{padding:64px 0 40px}
+article h2{font-size:1.7rem;margin:32px 0 12px}
+figure{margin:30px -15%}figure img{width:100%;display:block}
+figcaption{font-size:14px;margin:12px 11.6%;color:#58666b}
+aside,details,#answer{background:#eff8f6;padding:18px;margin:22px 0;border-left:3px solid #77c5b6}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;font-size:15px;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid #d6e7e3;padding:9px 5px}
+select{font:inherit;max-width:100%;background:white;color:#19403c;border:1px solid #bdcfcb;padding:9px;margin:4px 0}
+progress{width:100%;accent-color:#247d70}
+mark{background:#bde9df;padding:2px 6px}
+footer{border-top:1px solid #ddd;padding:22px 0 50px}
+@media(max-width:850px){main nav a>*:not(img):not(b),section,article,footer{width:92%}main nav a b{margin-left:4%}figure{margin:22px -4%}figcaption{margin:10px 4%}.brand{font-size:27px}}
+@media(max-width:680px){header{position:relative;width:100%;padding:28px 7%}header:before{bottom:0;background-position:50% 46%}header p{max-width:none;margin:6px 0 14px;font-size:14px}header nav{display:flex;gap:15px;flex-wrap:wrap}header nav a{font-size:14px}main{margin:0;padding:0 4%}section{padding-top:10px;margin-bottom:28px}article{padding-top:32px}main nav img{margin:20px 0}main nav a{margin-bottom:46px}table{font-size:13px}body{font-size:16px}}
