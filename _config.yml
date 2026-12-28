@@ -1,2 +1,5 @@
 title: PCCM Rounds
 baseurl: /PCCM-Rounds
+url: "https://samuelyhuang2023.github.io"
+plugins:
+  - jekyll-sitemap
