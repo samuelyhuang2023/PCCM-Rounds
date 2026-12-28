@@ -1,5 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title | escape }} · {{ site.title }}</title><link rel="stylesheet" href="rounds.css?v=midnight"></head>
+{% assign canonical = page.url | replace: '/index.html', '/' | absolute_url %}
+{% case page.path %}
+{% when 'index.html' %}
+<meta name="google-site-verification" content="OXQpJvXp_CjjA1P35SfiGL6HZ53gtfefsrf3ssmGuIY" />
+{% assign heading = 'PCCM Rounds | Pulmonary and Critical Care Board Review' %}
+{% assign summary = 'Study pulmonary and critical care medicine with board review notes, flashcards and printable ICU rounding sheets.' %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PCCM Rounds","url":{{ canonical | jsonify }}}</script>
+{% when 'resources.html' %}
+{% assign heading = 'Printable ICU Rounding Sheets and Consult Forms (PDF) | PCCM Rounds' %}
+{% assign summary = 'Download printable ICU rounding sheets for four patients per page and a consult form with space for serial lab results.' %}
+{% else %}
+{% assign heading = page.title | append: ' · PCCM Rounds' %}
+{% capture summary %}{{ page.title }} | Pulmonary and critical care study notes and flashcards from PCCM Rounds.{% endcapture %}
+{% endcase %}
+<title>{{ heading | escape }}</title>
+<meta name="description" content="{{ page.description | default: summary | escape }}">
+<link rel="canonical" href="{{ canonical | escape }}">
+<link rel="stylesheet" href="rounds.css?v=midnight"></head>
 <body><header><div><a class="brand" href="index.html">PCCM Rounds</a>
 <p>Notes on pulmonary medicine and critical care.</p>
 <nav aria-label="Main"><a href="index.html">Latest</a><a href="review.html">Flashcards</a><a href="resources.html">Resources / PDFs</a><a href="index.html#query">Search</a></nav>
